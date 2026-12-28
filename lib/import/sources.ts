@@ -16,7 +16,10 @@ export async function sources(obtenir: Obtenir = fetch): Promise<Source[]> {
   const reponse = await obtenir(NOTICES)
   if (!reponse.ok) throw new Error(`data.gouv.fr : erreur ${reponse.status}`)
   const jeu = (await reponse.json()) as { resources: { title: string; url: string }[] }
-  const notices = jeu.resources.find(r => r.title === 'infomedicament-html-notice')
+  // Titre suivi de l'identifiant de version, qui commence par la date : on prend le plus récent.
+  const notices = jeu.resources
+    .filter(r => r.title.startsWith('infomedicament-html-notice/'))
+    .sort((a, b) => b.title.localeCompare(a.title))[0]
   if (!notices) throw new Error('Export des notices introuvable sur data.gouv.fr.')
   return [...liste, { fichier: 'notices.csv.gz', url: notices.url }]
 }

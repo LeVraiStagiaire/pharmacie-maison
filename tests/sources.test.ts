@@ -5,8 +5,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const jeu = { resources: [
-  { title: 'infomedicament-html-rcp', url: 'https://static.data.gouv.fr/rcp.csv.gz' },
-  { title: 'infomedicament-html-notice', url: 'https://static.data.gouv.fr/notices.csv.gz' },
+  { title: 'infomedicament-html-rcp/2026B', url: 'https://static.data.gouv.fr/rcp.csv.gz' },
+  { title: 'infomedicament-html-notice/2026A', url: 'https://static.data.gouv.fr/ancien.csv.gz' },
+  { title: 'infomedicament-html-notice/2026B', url: 'https://static.data.gouv.fr/notices.csv.gz' },
 ] }
 
 describe('téléchargement des sources', () => {
