@@ -1,0 +1,16 @@
+.git
+.github
+.claude
+node_modules
+.next
+data
+demo-site
+.demo
+public/zxing_reader.wasm
+.env
+.env.*
+*.db
+*.tsbuildinfo
+next-env.d.ts
+Dockerfile
+compose.yaml

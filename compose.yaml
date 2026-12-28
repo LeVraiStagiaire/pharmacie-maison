@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    image: pharmacie-maison
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - donnees:/app/data
+
+volumes:
+  donnees:

@@ -39,6 +39,34 @@ npm start
 Sur le même ordinateur : http://localhost:3000. Depuis un téléphone sur le même Wi-Fi :
 `http://<adresse IP de l'ordinateur>:3000`. Autorisez Node.js sur les réseaux **privés** uniquement.
 
+## Avec Docker
+
+Sans installer Node.js. Il faut Docker avec Compose.
+
+```bash
+git clone https://github.com/LeVraiStagiaire/pharmacie-maison.git
+cd pharmacie-maison
+docker compose build
+docker compose run --rm app npm run download   # environ 280 Mo
+docker compose run --rm app npm run import
+docker compose up -d
+```
+
+L'application répond sur http://localhost:3000. Pour un autre port, ajoutez `PORT=8080` au fichier `.env`.
+Les réglages du même fichier (mot de passe, e-mails) sont pris en compte s'il existe.
+
+- **Données** : elles sont dans le volume `donnees`, conservé quand le conteneur est recréé.
+  `docker compose down -v` **les efface**.
+- **Sauvegarde** : `docker compose exec app npm run backup`, puis
+  `docker compose cp app:/app/data/sauvegardes ./sauvegardes`.
+- **Mise à jour** : `git pull`, puis `docker compose up -d --build`.
+- **Reprendre une installation sans Docker** : arrêtez les deux applications, puis copiez votre dossier `data/`
+  dans le volume. Cela remplace les données du conteneur.
+
+  ```bash
+  docker compose run --rm -u root -v ./data:/import:ro app sh -c "cp -r /import/. data/ && chown -R node:node data"
+  ```
+
 ## Réglages
 
 Copiez `.env.example` en `.env` pour définir un mot de passe du foyer et l'envoi des e-mails.
