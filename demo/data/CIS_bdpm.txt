@@ -1,0 +1,5 @@
+69118175	AMOXICILLINE BIOGARAN 500 mg, gélule	gélule	orale	Autorisation active	Procédure nationale	Commercialisée	23/02/1995			 GLAXOSMITHKLINE	Non
+60234100	DOLIPRANE 1000 mg, comprimé	comprimé	orale	Autorisation active	Procédure nationale	Commercialisée	09/07/2002			 OPELLA HEALTHCARE FRANCE	Non
+67557241	GAVISCON MENTHE, comprimé à croquer	comprimé à croquer	orale	Autorisation active	Procédure de reconnaissance mutuelle	Non commercialisée	18/04/2005	Warning disponibilité		 RECKITT BENCKISER HEALTHCARE FRANCE	Non
+64450063	SMECTA 3 g FRAISE, poudre pour suspension buvable en sachet	poudre pour suspension buvable	orale	Autorisation active	Procédure nationale	Commercialisée	29/08/2013			 MAYOLY PHARMA FRANCE	Non
+64970338	SPASFON LYOC 160 mg, lyophilisat oral	lyophilisat	orale;sublinguale	Autorisation active	Procédure nationale	Commercialisée	29/04/2011			 TEVA SANTE	Non

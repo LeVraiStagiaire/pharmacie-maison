@@ -1,6 +1,6 @@
 node_modules/
 .next/
-data/
+/data/
 public/zxing_reader.wasm
 .claude/
 .env
@@ -9,3 +9,5 @@ public/zxing_reader.wasm
 *.db
 *.tsbuildinfo
 next-env.d.ts
+.demo/
+demo-site/

@@ -8,6 +8,8 @@ Vos données restent chez vous : pas de compte, pas de cloud.
 
 *Self-hosted home medicine cabinet manager for French medicines (interface in French).*
 
+**[Voir la démo](https://levraistagiaire.github.io/pharmacie-maison/)** (lecture seule, données d’exemple).
+
 > **Avertissement.** Cette application n'est pas un dispositif médical et ne donne aucun conseil. Elle affiche les
 > textes officiels tels quels et ne calcule aucune dose. En cas de doute, demandez à votre pharmacien ou médecin.
 
@@ -66,6 +68,7 @@ Vos saisies sont dans `data/pharmacie.db`. `npm run backup` en fait une copie da
 npm run dev
 npm test
 npm run typecheck   # après un premier « npm run build »
+npm run demo        # visite en lecture seule dans demo-site/
 ```
 
 | Dossier | Contenu |
