@@ -131,3 +131,10 @@ dl.infos dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: any
 /* Démo en lecture seule. */
 .demo { margin: 0; padding: 8px 14px; text-align: center; font-size: .85rem; background: var(--orange-doux); color: var(--orange); }
 .demo ~ main :disabled { cursor: not-allowed; }
+
+/* Avertissement : une autre boîte est déjà ouverte. */
+.avis { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--orange-doux); color: var(--orange); }
+.avis ul { margin: 6px 0; padding-left: 18px; }
+.avis a { color: inherit; font-weight: 600; }
+label.case { display: flex; align-items: center; gap: 10px; }
+label.case input { width: 22px; height: 22px; min-height: 0; margin: 0; flex: none; }

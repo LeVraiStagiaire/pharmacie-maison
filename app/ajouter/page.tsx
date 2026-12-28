@@ -5,6 +5,7 @@ import { getDb } from '../../lib/db'
 import { dateFr } from '../../lib/peremption'
 import { boites, emplacements, resoudreAlias } from '../../lib/stock'
 import { ajouter } from '../actions'
+import AvisEntamee from '../AvisEntamee'
 import Ordonnance from '../Ordonnance'
 import Scanner from '../Scanner'
 
@@ -41,6 +42,7 @@ export default async function Ajouter({ searchParams }: { searchParams: Promise<
               </div>
             )}
           </div>
+          <AvisEntamee produit={{ cis: fiche?.cis, nom: fiche?.nom ?? libre! }} liens={false} />
           <input type="hidden" name="nom" value={libre ?? ''} />
           <input type="hidden" name="cis" value={fiche?.cis ?? ''} />
           <input type="hidden" name="code" value={scan?.code ?? ''} />
@@ -64,6 +66,7 @@ export default async function Ajouter({ searchParams }: { searchParams: Promise<
             </select>
           </label>
           <label>Quantité restante (comprimés, doses…), facultatif <input name="quantite" type="number" min="0" inputMode="numeric" /></label>
+          <label className="case"><input type="checkbox" name="entamee" value="1" /> Boîte déjà entamée</label>
           <label>Lot <input name="lot" defaultValue={scan?.lot} /></label>
           <button>Enregistrer</button>
           <Link href="/ajouter">Annuler</Link>

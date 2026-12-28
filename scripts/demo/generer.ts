@@ -33,6 +33,10 @@ medicaments.forEach(({ cis, nom }, i) => {
 })
 const doliprane = medicaments.find(m => m.nom.startsWith('DOLIPRANE'))!
 stock.definirAGarder(db, doliprane, true)
+// Une seconde boîte, déjà ouverte : montre l'avertissement.
+stock.ajouterBoite(db, {
+  cis: doliprane.cis, nom: doliprane.nom, peremption: dans(10), emplacementId: sdb, quantite: 3, entamee: true,
+})
 stock.definirAGarder(db, { nom: 'Pansements' }, true)
 stock.ajouterTraitement(db, { membreId: stock.ajouterMembre(db, 'Camille'), nom: 'Vitamine D', note: 'Une fois par semaine' })
 const exemple = parCode(db, presentations(db, doliprane.cis)[0].cip13)!

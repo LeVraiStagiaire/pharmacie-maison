@@ -18,6 +18,7 @@ Vos données restent chez vous : pas de compte, pas de cloud.
 - Ajout d'une boîte en photographiant son code DataMatrix : médicament, péremption et lot préremplis.
 - Composition, posologie, notice et mention « sur ordonnance ».
 - Alertes de péremption (60 jours), avec un e-mail hebdomadaire facultatif.
+- Boîte entamée : rappel de la finir d'abord, avec son rangement.
 - Stock restant et liste « à racheter » (hors médicaments sur ordonnance).
 - Membres du foyer, traitements en cours, rangements.
 - Interface adaptée au téléphone et au PC, thèmes clair et sombre.

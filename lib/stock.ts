@@ -6,11 +6,11 @@ import { normaliser } from './texte'
 export type Boite = {
   id: number; cis: string | null; cip13: string | null; nom: string; peremption: string | null
   lot: string | null; serie: string | null; emplacement_id: number | null; emplacement: string | null
-  quantite: number | null
+  quantite: number | null; entamee: number
 }
 export type NouvelleBoite = {
   nom: string; cis?: string | null; cip13?: string | null; peremption?: string | null
-  lot?: string | null; serie?: string | null; emplacementId?: number | null; quantite?: number | null
+  lot?: string | null; serie?: string | null; emplacementId?: number | null; quantite?: number | null; entamee?: boolean
 }
 export type Liste = { id: number; nom: string }
 
@@ -25,9 +25,9 @@ export const boite = (db: Db, id: number) => plat<Boite>(db.prepare(`${SELECT} A
 export function ajouterBoite(db: Db, b: NouvelleBoite): number {
   try {
     const r = db.prepare(
-      'INSERT INTO boite (nom, cis, cip13, peremption, lot, serie, emplacement_id, quantite) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO boite (nom, cis, cip13, peremption, lot, serie, emplacement_id, quantite, entamee) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
     ).run(b.nom, b.cis || null, b.cip13 || null, b.peremption || null, b.lot || null, b.serie || null,
-      b.emplacementId ?? null, b.quantite ?? null)
+      b.emplacementId ?? null, b.quantite ?? null, b.entamee ? 1 : 0)
     return Number(r.lastInsertRowid)
   } catch (e) {
     if (e instanceof Error && e.message.includes('UNIQUE')) throw new Error('Cette boîte est déjà enregistrée.')
@@ -38,6 +38,10 @@ export function ajouterBoite(db: Db, b: NouvelleBoite): number {
 export function modifierBoite(db: Db, id: number, v: { quantite: number | null; peremption: string | null; emplacementId: number | null }) {
   db.prepare('UPDATE boite SET quantite = ?, peremption = ?, emplacement_id = ? WHERE id = ?')
     .run(v.quantite, v.peremption, v.emplacementId, id)
+}
+
+export const entamerBoite = (db: Db, id: number, entamee: boolean) => {
+  db.prepare('UPDATE boite SET entamee = ? WHERE id = ?').run(entamee ? 1 : 0, id)
 }
 
 export const retirerBoite = (db: Db, id: number) => { db.prepare('UPDATE boite SET retiree = 1 WHERE id = ?').run(id) }
@@ -66,6 +70,11 @@ export function definirAGarder(db: Db, p: Produit, garder: boolean) {
 
 export const estAGarder = (db: Db, p: Produit) =>
   !!db.prepare('SELECT 1 FROM a_garder WHERE cle = ?').get(cle(p))
+
+/** Boîtes déjà ouvertes et encore utilisables du même produit : à finir avant d'en ouvrir une autre. */
+export const entamees = (db: Db, p: Produit, sauf?: number, jour = aujourdhui()) =>
+  boites(db).filter(b => b.entamee && b.id !== sauf && cle(b) === cle(p)
+    && b.quantite !== 0 && (!b.peremption || b.peremption >= jour))
 
 export function aRacheter(db: Db, jour = aujourdhui()) {
   const disponibles = new Set(

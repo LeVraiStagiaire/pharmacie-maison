@@ -31,6 +31,7 @@ export async function ajouter(f: FormData) {
       peremption: peremption(f), lot: texte(f, 'lot'), serie: texte(f, 'serie'),
       emplacementId: entier(f, 'emplacement'),
       quantite: entier(f, 'quantite'),
+      entamee: texte(f, 'entamee') === '1',
     })
   } catch (e) {
     redirect(`/ajouter?erreur=${encodeURIComponent((e as Error).message)}`)
@@ -46,6 +47,13 @@ export async function modifier(f: FormData) {
   stock.modifierBoite(getDb(), id, {
     quantite: entier(f, 'quantite'), peremption: peremption(f), emplacementId: entier(f, 'emplacement'),
   })
+  revalidatePath('/', 'layout')
+  redirect(`/boite/${id}`)
+}
+
+export async function entamer(f: FormData) {
+  const id = entier(f, 'id')!
+  stock.entamerBoite(getDb(), id, texte(f, 'entamee') === '1')
   revalidatePath('/', 'layout')
   redirect(`/boite/${id}`)
 }

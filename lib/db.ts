@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS emplacement (id INTEGER PRIMARY KEY, nom TEXT NOT NUL
 CREATE TABLE IF NOT EXISTS boite (
   id INTEGER PRIMARY KEY, cis TEXT, cip13 TEXT, nom TEXT NOT NULL, peremption TEXT, lot TEXT, serie TEXT,
   emplacement_id INTEGER REFERENCES emplacement(id) ON DELETE SET NULL, quantite INTEGER,
-  retiree INTEGER NOT NULL DEFAULT 0, creee TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+  retiree INTEGER NOT NULL DEFAULT 0, creee TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  entamee INTEGER NOT NULL DEFAULT 0);
 CREATE UNIQUE INDEX IF NOT EXISTS boite_serie ON boite (cip13, serie) WHERE serie IS NOT NULL AND retiree = 0;
 CREATE TABLE IF NOT EXISTS a_garder (cle TEXT PRIMARY KEY, cis TEXT, nom TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS membre (id INTEGER PRIMARY KEY, nom TEXT NOT NULL UNIQUE);
@@ -34,6 +35,9 @@ export function openDb(chemin: string): Db {
   if (chemin !== ':memory:') mkdirSync(dirname(chemin), { recursive: true })
   const db = new DatabaseSync(chemin, { timeout: 5000 })
   db.exec(SCHEMA)
+  // Les bases créées avant l'information « entamée » reçoivent la colonne.
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('boite') WHERE name = 'entamee'").get())
+    db.exec('ALTER TABLE boite ADD COLUMN entamee INTEGER NOT NULL DEFAULT 0')
   return db
 }
 

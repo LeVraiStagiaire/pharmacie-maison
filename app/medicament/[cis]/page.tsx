@@ -4,6 +4,7 @@ import { specialite, surOrdonnance } from '../../../lib/catalogue'
 import { getDb } from '../../../lib/db'
 import { boites, estAGarder } from '../../../lib/stock'
 import { garder } from '../../actions'
+import AvisEntamee from '../../AvisEntamee'
 import ListeBoites from '../../ListeBoites'
 import Notice from '../../Notice'
 import Ordonnance from '../../Ordonnance'
@@ -25,6 +26,7 @@ export default async function Fiche({ params }: { params: Promise<{ cis: string 
         <Notice db={db} cis={s.cis} />
         <aside>
           <h2>Chez vous ({miennes.length})</h2>
+          <AvisEntamee produit={s} />
           <ListeBoites boites={miennes} />
           <p><Link href={`/ajouter?cis=${s.cis}`}>Ajouter une boîte</Link></p>
           {surOrdonnance(db, s.cis) ? (
