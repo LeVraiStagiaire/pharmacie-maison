@@ -1,0 +1,47 @@
+{
+  "name": "pharmacie-maison",
+  "version": "1.0.0",
+  "description": "Gestion de la pharmacie de la maison : scan des boîtes, péremptions, notices.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeVraiStagiaire/pharmacie-maison.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0",
+    "prebuild": "node scripts/copy-wasm.mjs",
+    "predev": "node scripts/copy-wasm.mjs",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "import": "tsx scripts/import.ts",
+    "backup": "tsx scripts/backup.ts",
+    "download": "tsx scripts/download.ts"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanitize-html": "^2.19.0",
+    "zxing-wasm": "^3.1.9"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/sanitize-html": "^2.16.2",
+    "bwip-js": "^4.11.4",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

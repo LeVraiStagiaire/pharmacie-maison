@@ -1,0 +1,82 @@
+# Pharmacie maison
+
+[![Tests](https://github.com/LeVraiStagiaire/pharmacie-maison/actions/workflows/ci.yml/badge.svg)](https://github.com/LeVraiStagiaire/pharmacie-maison/actions/workflows/ci.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
+
+Gérez l'armoire à pharmacie de la maison depuis un ordinateur ou un téléphone, sur votre réseau local.
+Vos données restent chez vous : pas de compte, pas de cloud.
+
+*Self-hosted home medicine cabinet manager for French medicines (interface in French).*
+
+> **Avertissement.** Cette application n'est pas un dispositif médical et ne donne aucun conseil. Elle affiche les
+> textes officiels tels quels et ne calcule aucune dose. En cas de doute, demandez à votre pharmacien ou médecin.
+
+## Fonctions
+
+- Ajout d'une boîte en photographiant son code DataMatrix : médicament, péremption et lot préremplis.
+- Composition, posologie, notice et mention « sur ordonnance ».
+- Alertes de péremption (60 jours), avec un e-mail hebdomadaire facultatif.
+- Stock restant et liste « à racheter » (hors médicaments sur ordonnance).
+- Membres du foyer, traitements en cours, rangements.
+- Interface adaptée au téléphone et au PC, thèmes clair et sombre.
+
+## Installation
+
+Il faut [Node.js](https://nodejs.org) 24 ou plus récent.
+
+```bash
+git clone https://github.com/LeVraiStagiaire/pharmacie-maison.git
+cd pharmacie-maison
+npm ci
+npm run download   # fichiers officiels, environ 280 Mo
+npm run import
+npm run build
+npm start
+```
+
+Sur le même ordinateur : http://localhost:3000. Depuis un téléphone sur le même Wi-Fi :
+`http://<adresse IP de l'ordinateur>:3000`. Autorisez Node.js sur les réseaux **privés** uniquement.
+
+## Réglages
+
+Copiez `.env.example` en `.env` pour définir un mot de passe du foyer et l'envoi des e-mails.
+Le mot de passe circule en HTTP, sans chiffrement : **n'exposez jamais l'application sur Internet**.
+
+## Données
+
+| Contenu | Source |
+|---|---|
+| Médicaments, présentations, composition, délivrance | [Base de données publique des médicaments](https://base-donnees-publique.medicaments.gouv.fr/telechargement) (ANSM, HAS, Assurance maladie) |
+| Notices | [Export HTML d'Info Médicament](https://www.data.gouv.fr/datasets/rcp-et-notices-de-medicaments-en-html-info-medicament) |
+
+Ce dépôt **ne contient aucune de ces données**, et la licence MIT ne les couvre pas. Respectez les conditions de
+chaque source : citer la source et la date, ne pas altérer le contenu. La licence de l'export des notices n'est pas
+précisée à ce jour.
+
+> **Important.** La Base de données publique des médicaments devient « Info Médicament » en **janvier 2027**.
+> `npm run download` cessera alors de fonctionner pour les fichiers `CIS_*`. Conservez votre dossier `data/raw/`.
+> Brancher la nouvelle source [ANSM Open Data](https://www.data.gouv.fr/datasets/ansm-open-data) est la principale
+> contribution attendue.
+
+Vos saisies sont dans `data/pharmacie.db`. `npm run backup` en fait une copie dans `data/sauvegardes/`.
+
+## Développement
+
+```bash
+npm run dev
+npm test
+npm run typecheck   # après un premier « npm run build »
+```
+
+| Dossier | Contenu |
+|---|---|
+| `app/` | écrans et actions (Next.js) |
+| `lib/` | logique : base SQLite, lecture GS1, import, stock |
+| `scripts/` | téléchargement, import, sauvegarde |
+| `tests/` | tests Vitest |
+
+Voir [CONTRIBUTING.md](CONTRIBUTING.md) et [SECURITY.md](SECURITY.md).
+
+## Licence
+
+[MIT](LICENSE) pour le code.
