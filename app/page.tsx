@@ -26,7 +26,12 @@ export default async function Accueil({ searchParams }: { searchParams: Promise<
         </div>
       </header>
       {ajoute && <p className="message" role="status">Ajouté : {ajoute}</p>}
-      {alertes.length > 0 && (<><h2>À vérifier ({alertes.length})</h2><ListeBoites boites={alertes} /></>)}
+      {alertes.length > 0 && (
+        <details className="repli">
+          <summary><h2>À vérifier ({alertes.length})</h2></summary>
+          <ListeBoites boites={alertes} />
+        </details>
+      )}
       {manquants.length > 0 && (
         <>
           <h2>À racheter</h2>
