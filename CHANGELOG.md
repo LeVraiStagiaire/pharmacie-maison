@@ -2,6 +2,7 @@
 
 ## Non publié
 
+- `npm run import` affiche sa progression.
 - Boîtes « entamées » : avertissement et rangement quand une autre boîte du même médicament est ouverte.
 - Exécution dans un conteneur Docker (`Dockerfile`, `compose.yaml`).
 - Démo en lecture seule sur GitHub Pages (`npm run demo`).
