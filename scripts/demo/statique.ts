@@ -18,6 +18,8 @@ export function figer(source: string, base: string) {
   const html = source
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '')
     .replace(/<link[^>]*as="script"[^>]*>/g, '')
+    // La démo ne s'installe pas.
+    .replace(/<link[^>]*rel="(manifest|icon|apple-touch-icon)"[^>]*>/g, '')
     .replace(/<(input|select|button)\b/g, '<$1 disabled=""')
     .replace(/<a\b[^>]*?href="([^"]*)"/g, (balise, brut: string) => {
       const href = brut.replaceAll('&amp;', '&')

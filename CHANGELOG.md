@@ -2,6 +2,7 @@
 
 ## Non publié
 
+- Ajout à l'écran d'accueil du téléphone : manifeste web et icônes.
 - Docker : plus d'erreur de permissions avec un dossier local pour les données.
 - Section « À vérifier » repliable, fermée par défaut.
 - Bouton « Déplacer » sur la fiche d'une boîte.

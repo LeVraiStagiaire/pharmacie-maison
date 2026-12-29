@@ -71,6 +71,14 @@ Les réglages du même fichier (mot de passe, e-mails) sont pris en compte s'il 
   docker compose run --rm -v ./data:/import:ro app sh -c "cp -r /import/. data/"
   ```
 
+## Sur l'écran d'accueil du téléphone
+
+- **iPhone** (Safari) : bouton de partage, puis « Sur l'écran d'accueil ».
+- **Android** (Chrome) : menu ⋮, puis « Ajouter à l'écran d'accueil ».
+
+L'application a besoin du serveur de la maison : elle ne fonctionne pas hors connexion. En simple HTTP, Android
+crée un raccourci et non une application installée ; il faut pour cela servir l'application en HTTPS.
+
 ## Réglages
 
 Copiez `.env.example` en `.env` pour définir un mot de passe du foyer et l'envoi des e-mails.

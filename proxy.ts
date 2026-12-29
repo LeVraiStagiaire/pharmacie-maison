@@ -8,3 +8,6 @@ export function proxy(req: NextRequest) {
     headers: { 'WWW-Authenticate': 'Basic realm="Pharmacie", charset="UTF-8"' },
   })
 }
+
+// Le navigateur lit le manifeste et les icônes sans envoyer le mot de passe ; ils ne disent rien du foyer.
+export const config = { matcher: ['/((?!manifest\\.webmanifest$|icones/).*)'] }
