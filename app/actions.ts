@@ -58,6 +58,13 @@ export async function entamer(f: FormData) {
   redirect(`/boite/${id}`)
 }
 
+export async function deplacer(f: FormData) {
+  const [id, emplacement] = [entier(f, 'id')!, entier(f, 'emplacement')]
+  if (emplacement) stock.deplacerBoite(getDb(), id, emplacement)
+  revalidatePath('/', 'layout')
+  redirect(`/boite/${id}`)
+}
+
 export async function retirer(f: FormData) {
   stock.retirerBoite(getDb(), entier(f, 'id')!)
   revalidatePath('/', 'layout')

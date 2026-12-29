@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation'
 import { getDb } from '../../../lib/db'
 import { surOrdonnance } from '../../../lib/catalogue'
 import { dateFr, etatPeremption } from '../../../lib/peremption'
-import { boite, estAGarder } from '../../../lib/stock'
-import { entamer } from '../../actions'
+import { boite, emplacements, estAGarder } from '../../../lib/stock'
+import { deplacer, entamer } from '../../actions'
 import AvisEntamee from '../../AvisEntamee'
 import Notice from '../../Notice'
 import Ordonnance from '../../Ordonnance'
@@ -15,6 +15,7 @@ export default async function Boite({ params }: { params: Promise<{ id: string }
   if (!b) notFound()
   const etat = etatPeremption(b.peremption)
   const ordonnance = surOrdonnance(db, b.cis)
+  const ailleurs = emplacements(db).filter(e => e.id !== b.emplacement_id)
 
   const infos = (
     <aside>
@@ -34,6 +35,17 @@ export default async function Boite({ params }: { params: Promise<{ id: string }
         {ordonnance !== null && (<><dt>Délivrance</dt><dd><Ordonnance db={db} cis={b.cis} /></dd></>)}
         {!ordonnance && (<><dt>Toujours en avoir</dt><dd>{estAGarder(db, b) ? 'Oui' : 'Non'}</dd></>)}
       </dl>
+      <details className="deplacer" key={b.emplacement_id}>
+        <summary>Déplacer</summary>
+        {ailleurs.length ? (
+          <form action={deplacer}>
+            <input type="hidden" name="id" value={b.id} />
+            {ailleurs.map(e => <button key={e.id} name="emplacement" value={e.id} className="second">{e.nom}</button>)}
+          </form>
+        ) : (
+          <p>Aucun autre rangement. <Link href="/foyer">En créer un</Link></p>
+        )}
+      </details>
       <form action={entamer} className="saisie">
         <input type="hidden" name="id" value={b.id} />
         <input type="hidden" name="entamee" value={b.entamee ? '0' : '1'} />

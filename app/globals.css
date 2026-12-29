@@ -138,3 +138,6 @@ dl.infos dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: any
 .avis a { color: inherit; font-weight: 600; }
 label.case { display: flex; align-items: center; gap: 10px; }
 label.case input { width: 22px; height: 22px; min-height: 0; margin: 0; flex: none; }
+
+/* Déplacer : un bouton par rangement. */
+details.deplacer > form { display: grid; gap: 8px; }

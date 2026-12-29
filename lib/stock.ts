@@ -44,6 +44,10 @@ export const entamerBoite = (db: Db, id: number, entamee: boolean) => {
   db.prepare('UPDATE boite SET entamee = ? WHERE id = ?').run(entamee ? 1 : 0, id)
 }
 
+export const deplacerBoite = (db: Db, id: number, emplacementId: number) => {
+  db.prepare('UPDATE boite SET emplacement_id = ? WHERE id = ?').run(emplacementId, id)
+}
+
 export const retirerBoite = (db: Db, id: number) => { db.prepare('UPDATE boite SET retiree = 1 WHERE id = ?').run(id) }
 
 // Emplacements et membres : deux listes de noms.

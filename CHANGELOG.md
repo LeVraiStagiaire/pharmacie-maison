@@ -2,6 +2,7 @@
 
 ## Non publié
 
+- Bouton « Déplacer » sur la fiche d'une boîte.
 - `npm run import` affiche sa progression.
 - Boîtes « entamées » : avertissement et rangement quand une autre boîte du même médicament est ouverte.
 - Exécution dans un conteneur Docker (`Dockerfile`, `compose.yaml`).
