@@ -2,6 +2,7 @@
 
 ## Non publié
 
+- Docker : plus d'erreur de permissions avec un dossier local pour les données.
 - Section « À vérifier » repliable, fermée par défaut.
 - Bouton « Déplacer » sur la fiche d'une boîte.
 - `npm run import` affiche sa progression.

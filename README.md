@@ -59,14 +59,16 @@ Les réglages du même fichier (mot de passe, e-mails) sont pris en compte s'il 
 
 - **Données** : elles sont dans le volume `donnees`, conservé quand le conteneur est recréé.
   `docker compose down -v` **les efface**.
-- **Sauvegarde** : `docker compose exec app npm run backup`, puis
+- **Dossier local** : vous pouvez remplacer `donnees:/app/data` par `./data:/app/data` dans `compose.yaml`.
+  Le conteneur écrit sous le propriétaire de ce dossier.
+- **Sauvegarde** : `docker compose run --rm app npm run backup`, puis
   `docker compose cp app:/app/data/sauvegardes ./sauvegardes`.
 - **Mise à jour** : `git pull`, puis `docker compose up -d --build`.
 - **Reprendre une installation sans Docker** : arrêtez les deux applications, puis copiez votre dossier `data/`
   dans le volume. Cela remplace les données du conteneur.
 
   ```bash
-  docker compose run --rm -u root -v ./data:/import:ro app sh -c "cp -r /import/. data/ && chown -R node:node data"
+  docker compose run --rm -v ./data:/import:ro app sh -c "cp -r /import/. data/"
   ```
 
 ## Réglages
